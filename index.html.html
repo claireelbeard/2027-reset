@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#243447">
+<title>2027 Reset</title>
+<style>
+:root{--ink:#243447;--teal:#2a9d8f;--mint:#e4f3ef;--cream:#faf8f3;--muted:#667085;--line:#e6e9ed;--white:#fff;--gold:#e9c46a;--shadow:0 8px 28px rgba(36,52,71,.08)}
+*{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--ink);color:white;padding:22px 18px 18px;position:sticky;top:0;z-index:5}
+.head{max-width:960px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:23px;margin:0;letter-spacing:.3px}.sub{color:#d7e2e8;font-size:12px;margin-top:3px}
+.badge{background:#365267;border-radius:999px;padding:7px 11px;font-size:11px;white-space:nowrap}
+nav{display:flex;gap:7px;overflow-x:auto;max-width:960px;margin:17px auto 0;padding-bottom:2px;scrollbar-width:none}
+nav button{border:1px solid #526575;background:transparent;color:#e8eef1;border-radius:999px;padding:8px 13px;font-size:12px;white-space:nowrap}
+nav button.active{background:white;color:var(--ink);border-color:white;font-weight:700}
+main{max-width:960px;margin:22px auto;padding:0 15px 40px}
+section{display:none}section.active{display:block}
+h2{font-size:20px;margin:0 0 5px} .intro{color:var(--muted);font-size:13px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.stat-label{font-size:12px;color:var(--muted)}.stat{font-size:25px;font-weight:750;margin:5px 0 2px}.small{font-size:12px;color:var(--muted)}
+.progress{height:9px;background:#edf0f2;border-radius:20px;overflow:hidden;margin:12px 0 5px}.bar{height:100%;width:0;background:var(--teal);border-radius:20px;transition:width .2s}
+.card h3{font-size:14px;margin:0 0 12px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-size:12px;font-weight:650;color:#526071;margin-bottom:5px}
+input,select,textarea{width:100%;border:1px solid #d9e0e5;border-radius:10px;padding:11px 10px;background:white;color:var(--ink);font:inherit;font-size:14px}
+textarea{min-height:76px;resize:vertical}
+.field{min-width:0}.full{grid-column:1/-1}
+button.primary{border:0;background:var(--teal);color:white;font-weight:700;border-radius:11px;padding:12px 16px;font-size:14px;cursor:pointer}
+button.secondary{border:1px solid var(--line);background:white;color:var(--ink);border-radius:10px;padding:9px 12px;font-size:13px;cursor:pointer}
+button.danger{border:1px solid #f1c8c0;color:#a33b2e;background:#fff8f6;border-radius:10px;padding:8px 10px}
+.actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.tablewrap{overflow-x:auto}.empty{color:var(--muted);font-size:13px;padding:12px 0}
+.kicker{color:var(--teal);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:7px}
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:12px}
+.note{background:var(--mint);padding:13px;border-radius:12px;font-size:13px;color:#285c55}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:10px 15px 28px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.formgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.two{grid-template-columns:1fr}.card{padding:14px}.stat{font-size:22px}.head{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header>
+ <div class="head"><div><h1>2027 Reset ✨</h1><div class="sub">Small habits. Big changes. Your year, your pace.</div></div><div class="badge">10st 11lb → 9st 11lb</div></div>
+ <nav id="tabs">
+  <button class="active" data-tab="home">Overview</button><button data-tab="daily">Daily habits</button><button data-tab="weight">Weight</button><button data-tab="gym">Gym</button><button data-tab="savings">Savings</button><button data-tab="review">Monthly review</button>
+ </nav>
+</header>
+<main>
+<section id="home" class="active">
+ <div class="kicker">Your 2027 goals</div><h2>A little progress, every day.</h2><p class="intro">Your personal reset dashboard. Your entries save automatically on this device.</p>
+ <div class="grid">
+  <div class="card"><div class="stat-label">Current weight</div><div class="stat" id="currentWeight">10st 11lb</div><div class="small">Goal: 9st 11lb</div></div>
+  <div class="card"><div class="stat-label">Weight lost</div><div class="stat" id="lost">0 lb</div><div class="progress"><div class="bar" id="weightBar"></div></div><div class="small" id="weightProgress">0 of 14 lb</div></div>
+  <div class="card"><div class="stat-label">Saved this year</div><div class="stat" id="saved">£0</div><div class="small">Target: £9,000</div></div>
+  <div class="card"><div class="stat-label">Savings progress</div><div class="stat" id="savePercent">0%</div><div class="progress"><div class="bar" id="saveBar"></div></div><div class="small">£750 monthly guide</div></div>
+ </div>
+ <div class="two" style="margin-top:12px">
+  <div class="card"><h3>Today's check-in</h3><div class="small" id="todayLabel"></div><div class="progress"><div class="bar" id="todayBar"></div></div><div class="small" id="todaySummary">No habits logged yet.</div><div class="actions"><button class="primary" onclick="showTab('daily')">Log today's habits</button></div></div>
+  <div class="card"><h3>Your weekly rhythm</h3><p class="small">🚶 10,000 steps every day<br>💧 2 litres of water<br>🍽️ 3 meals<br>💪 3 gym sessions each week<br>💰 Save £500–£1,000 monthly</p><div class="note">Aim for consistency, not perfection. A missed day doesn't undo your progress.</div></div>
+ </div>
+</section>
+
+<section id="daily">
+ <h2>Daily habits</h2><p class="intro">Log your day. You can edit a previous date at any time.</p>
+ <div class="card">
+  <div class="formgrid">
+   <div class="field"><label for="dDate">Date</label><input type="date" id="dDate" value="2027-01-01"></div>
+   <div class="field"><label for="steps">Steps</label><input type="number" id="steps" min="0" step="100" placeholder="e.g. 10000"></div>
+   <div class="field"><label for="water">Water (litres)</label><input type="number" id="water" min="0" max="10" step=".1" placeholder="e.g. 2"></div>
+   <div class="field"><label for="meals">Meals (number)</label><input type="number" id="meals" min="0" max="10" step="1" placeholder="e.g. 3"></div>
+   <div class="field"><label for="protein">Protein (g)</label><input type="number" id="protein" min="0" placeholder="e.g. 125"></div>
+   <div class="field"><label for="calories">Calories (optional)</label><input type="number" id="calories" min="0" placeholder="optional"></div>
+   <div class="field"><label for="workout">Workout completed?</label><select id="workout"><option>No</option><option>Yes</option></select></div>
+   <div class="field full"><label for="dNotes">Notes</label><textarea id="dNotes" placeholder="How did today go?"></textarea></div>
+  </div>
+  <div class="actions"><button class="primary" onclick="saveDaily()">Save daily check-in</button><button class="secondary" onclick="clearDaily()">Clear form</button><span class="small" id="dailyMsg"></span></div>
+ </div>
+ <div class="card" style="margin-top:12px"><h3>Recent check-ins</h3><div class="tablewrap" id="dailyTable"></div></div>
+</section>
+
+<section id="weight">
+ <h2>Weight tracker</h2><p class="intro">Record a weekly weigh-in, ideally on the same day and under similar conditions. Enter pounds: 10st 11lb = 151lb; goal 9st 11lb = 137lb.</p>
+ <div class="card">
+  <div class="formgrid">
+   <div class="field"><label for="wDate">Weigh-in date</label><input type="date" id="wDate"></div>
+   <div class="field"><label for="weightLb">Weight (lb)</label><input type="number" id="weightLb" min="80" max="400" step=".1" placeholder="151"></div>
+   <div class="field"><label for="wNotes">Notes (optional)</label><input id="wNotes" placeholder="e.g. feeling good"></div>
+  </div>
+  <div class="actions"><button class="primary" onclick="saveWeight()">Save weigh-in</button></div>
+ </div>
+ <div class="card" style="margin-top:12px"><h3>Progress</h3><div id="weightTable" class="tablewrap"></div></div>
+</section>
+
+<section id="gym">
+ <h2>Gym log</h2><p class="intro">Aim for three sessions a week. Log your workout and track strength gains over time.</p>
+ <div class="card">
+  <div class="formgrid">
+   <div class="field"><label for="gDate">Date</label><input type="date" id="gDate"></div>
+   <div class="field"><label for="session">Session</label><select id="session"><option>Lower body</option><option>Upper body</option><option>Full body</option><option>Other</option></select></div>
+   <div class="field"><label for="duration">Duration (mins)</label><input type="number" id="duration" min="0" placeholder="45"></div>
+   <div class="field"><label for="exercise">Exercise (optional)</label><input id="exercise" placeholder="e.g. leg press"></div>
+   <div class="field"><label for="sets">Sets</label><input type="number" id="sets" min="0" placeholder="3"></div>
+   <div class="field"><label for="reps">Reps</label><input type="number" id="reps" min="0" placeholder="10"></div>
+   <div class="field"><label for="load">Weight used (optional)</label><input id="load" placeholder="e.g. 30kg"></div>
+  </div>
+  <div class="actions"><button class="primary" onclick="saveGym()">Save workout</button></div>
+ </div>
+ <div class="card" style="margin-top:12px"><h3>Workout history</h3><div id="gymTable" class="tablewrap"></div></div>
+</section>
+
+<section id="savings">
+ <h2>Savings tracker</h2><p class="intro">Your guide is £750 a month, with a flexible overall goal of £6,000–£12,000. The default annual target is £9,000.</p>
+ <div class="card">
+  <div class="formgrid">
+   <div class="field"><label for="sMonth">Month</label><select id="sMonth"></select></div>
+   <div class="field"><label for="sTarget">Monthly target (£)</label><input type="number" id="sTarget" min="0" value="750"></div>
+   <div class="field"><label for="sActual">Actually saved (£)</label><input type="number" id="sActual" min="0" step=".01" placeholder="0"></div>
+   <div class="field full"><label for="sNotes">Notes</label><input id="sNotes" placeholder="Anything to remember?"></div>
+  </div>
+  <div class="actions"><button class="primary" onclick="saveSavings()">Save month</button></div>
+ </div>
+ <div class="card" style="margin-top:12px"><h3>Monthly progress</h3><div id="savingsTable" class="tablewrap"></div></div>
+</section>
+
+<section id="review">
+ <h2>Monthly review</h2><p class="intro">A quick check-in to notice what is working and decide what to focus on next.</p>
+ <div class="card">
+  <div class="formgrid">
+   <div class="field"><label for="rMonth">Month</label><select id="rMonth"></select></div>
+   <div class="field full"><label for="wentWell">What went well?</label><textarea id="wentWell"></textarea></div>
+   <div class="field full"><label for="difficult">What was difficult?</label><textarea id="difficult"></textarea></div>
+   <div class="field full"><label for="focus">One focus for next month</label><textarea id="focus"></textarea></div>
+  </div>
+  <div class="actions"><button class="primary" onclick="saveReview()">Save review</button></div>
+ </div>
+</section>
+
+<div class="card" style="margin-top:14px">
+ <h3>Back up your tracker</h3><p class="small">Your entries are saved in this browser on this device. Export a backup now and then, especially before changing phones or clearing browser data.</p>
+ <div class="actions"><button class="secondary" onclick="exportData()">Export backup</button><label class="secondary" style="cursor:pointer;margin:0">Import backup<input type="file" accept="application/json" id="importFile" style="display:none" onchange="importData(event)"></label></div>
+</div>
+</main>
+<footer>Made for your 2027 reset · Be kind to yourself along the way ❤️</footer>
+<script>
+const KEY='reset2027_data_v1';
+const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+let data=JSON.parse(localStorage.getItem(KEY)||'{"daily":{},"weights":[],"gym":[],"savings":{},"reviews":{}}');
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));refresh();}
+function poundsToStone(lb){let st=Math.floor(lb/14),rem=Math.round((lb-st*14)*10)/10;return `${st}st ${rem%1===0?rem.toFixed(0):rem}lb`;}
+function money(n){return new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}).format(n||0)}
+function showTab(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function setDateDefaults(){let today=new Date(),iso=today.toISOString().slice(0,10);['dDate','wDate','gDate'].forEach(id=>document.getElementById(id).value=iso);['sMonth','rMonth'].forEach(id=>{document.getElementById(id).innerHTML=months.map((m,i)=>`<option value="${i}">${m}</option>`).join('');document.getElementById(id).value=today.getMonth();});}
+function saveDaily(){let date=document.getElementById('dDate').value;if(!date)return;data.daily[date]={steps:+steps.value||0,water:+water.value||0,meals:+meals.value||0,protein:+protein.value||0,calories:+calories.value||0,workout:workout.value,notes:dNotes.value};document.getElementById('dailyMsg').textContent='Saved ✓';persist();}
+function clearDaily(){['steps','water','meals','protein','calories','dNotes'].forEach(id=>document.getElementById(id).value='');workout.value='No';}
+document.getElementById('dDate').addEventListener('change',()=>{let x=data.daily[dDate.value];if(x){steps.value=x.steps;water.value=x.water;meals.value=x.meals;protein.value=x.protein;calories.value=x.calories;workout.value=x.workout;dNotes.value=x.notes||'';}else clearDaily();});
+function saveWeight(){let date=wDate.value,lb=+weightLb.value;if(!date||!lb)return;data.weights=data.weights.filter(x=>x.date!==date);data.weights.push({date,lb,notes:wNotes.value});data.weights.sort((a,b)=>a.date.localeCompare(b.date));weightLb.value='';wNotes.value='';persist();}
+function saveGym(){if(!gDate.value)return;data.gym.push({date:gDate.value,session:session.value,duration:+duration.value||0,exercise:exercise.value,sets:sets.value,reps:reps.value,load:load.value});data.gym.sort((a,b)=>b.date.localeCompare(a.date));['duration','exercise','sets','reps','load'].forEach(id=>document.getElementById(id).value='');persist();}
+function saveSavings(){let i=+sMonth.value;data.savings[i]={target:+sTarget.value||0,actual:+sActual.value||0,notes:sNotes.value};persist();}
+document.getElementById('sMonth').addEventListener('change',loadSavingMonth);
+function loadSavingMonth(){let x=data.savings[+sMonth.value]||{target:750,actual:'',notes:''};sTarget.value=x.target;sActual.value=x.actual;sNotes.value=x.notes||'';}
+function saveReview(){data.reviews[+rMonth.value]={well:wentWell.value,difficult:difficult.value,focus:focus.value};persist();}
+document.getElementById('rMonth').addEventListener('change',loadReview);
+function loadReview(){let x=data.reviews[+rMonth.value]||{};wentWell.value=x.well||'';difficult.value=x.difficult||'';focus.value=x.focus||'';}
+function table(headers,rows){if(!rows.length)return '<div class="empty">Nothing logged yet.</div>';return '<table><thead><tr>'+headers.map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>';}
+function refresh(){
+ let latest=data.weights[data.weights.length-1],current=latest?latest.lb:151,lost=151-current,saved=Object.values(data.savings).reduce((a,x)=>a+(+x.actual||0),0);
+ currentWeight.textContent=poundsToStone(current);document.getElementById('lost').textContent=(lost>=0?lost.toFixed(1):lost.toFixed(1))+' lb';
+ weightBar.style.width=Math.max(0,Math.min(100,lost/14*100))+'%';weightProgress.textContent=`${Math.max(0,lost).toFixed(1)} of 14 lb`;
+ document.getElementById('saved').textContent=money(saved);let pct=Math.min(100,saved/9000*100);savePercent.textContent=Math.round(pct)+'%';saveBar.style.width=pct+'%';
+ let today=new Date().toISOString().slice(0,10),x=data.daily[today],count=x?['steps','water','meals'].filter(k=>x[k]>=(k==='steps'?10000:k==='water'?2:3)).length:0;
+ todayLabel.textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+ todayBar.style.width=(count/3*100)+'%';todaySummary.textContent=x?`${count}/3 daily basics hit · ${x.steps.toLocaleString()} steps · ${x.water}L water · ${x.meals} meals`:'No habits logged yet.';
+ let dailyRows=Object.entries(data.daily).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,12).map(([date,x])=>`<tr><td>${date}</td><td>${(+x.steps).toLocaleString()}</td><td>${x.water}L</td><td>${x.meals}</td><td>${x.protein}g</td><td>${x.workout}</td></tr>`);
+ dailyTable.innerHTML=table(['Date','Steps','Water','Meals','Protein','Workout'],dailyRows);
+ weightTable.innerHTML=table(['Date','Weight','Change from start','Notes'],data.weights.slice().reverse().map(x=>`<tr><td>${x.date}</td><td>${poundsToStone(x.lb)} (${x.lb}lb)</td><td>${(151-x.lb).toFixed(1)}lb</td><td>${x.notes||''}</td></tr>`));
+ gymTable.innerHTML=table(['Date','Session','Duration','Exercise','Sets × reps','Load'],data.gym.map(x=>`<tr><td>${x.date}</td><td>${x.session}</td><td>${x.duration} min</td><td>${x.exercise||'—'}</td><td>${x.sets||'—'} × ${x.reps||'—'}</td><td>${x.load||'—'}</td></tr>`));
+ let srows=months.map((m,i)=>{let x=data.savings[i]||{target:750,actual:0};return `<tr><td>${m}</td><td>${money(x.target)}</td><td>${money(x.actual)}</td><td>${money((x.actual||0)-(x.target||0))}</td></tr>`});
+ savingsTable.innerHTML=table(['Month','Target','Saved','Difference'],srows)+`<p class="small">Total saved: <b>${money(saved)}</b> · Remaining to £9,000: <b>${money(Math.max(0,9000-saved))}</b></p>`;
+}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='2027-reset-backup.json';a.click();URL.revokeObjectURL(a.href);}
+function importData(e){let file=e.target.files[0];if(!file)return;let reader=new FileReader();reader.onload=()=>{try{let x=JSON.parse(reader.result);if(!x.daily||!x.weights||!x.gym||!x.savings)throw Error();data=x;persist();alert('Backup imported.');}catch(err){alert('That backup file could not be read.');}};reader.readAsText(file);}
+setDateDefaults();loadSavingMonth();loadReview();refresh();
+</script>
+</body>
+</html>
